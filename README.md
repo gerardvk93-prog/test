@@ -11,10 +11,12 @@ Deze repository bevat een backend + simpele frontend v1 om planner, administrati
 - `web/`: eenvoudige role-based frontend (planner/admin/medewerker schermen).
 - `scripts_init_db.py`: initialiseert `planning_app.db` met schema.
 - `scripts_seed_demo.py`: seedt demo data (met demo logins).
+- `scripts_run_production.py`: production entrypoint (init schema + run server).
+- `render.yaml`: 1-click deploy configuratie voor Render.
 - `tests/`: unit tests voor auth, urenregels en service-workflows.
 - `.github/workflows/ci.yml`: automatische tests in GitHub Actions.
 
-## Snel starten
+## Snel lokaal starten
 ```bash
 python3 scripts_init_db.py
 python3 scripts_seed_demo.py
@@ -39,6 +41,14 @@ Open daarna: `http://localhost:8000`
 - `POST /registration-status`
 
 Alle beschermde routes vereisen `Authorization: Bearer <token>`.
+
+## Publieke web testomgeving (Render)
+1. Push deze repo naar GitHub.
+2. Maak in Render een nieuwe **Blueprint** service en wijs naar deze repo.
+3. Render leest `render.yaml` en start met `python scripts_run_production.py`.
+4. Na deploy krijg je een publieke URL zoals `https://planning-app-mvp.onrender.com`.
+
+Op Render worden schema + demo data automatisch klaargezet via `scripts_run_production.py` en `SEED_DEMO_DATA=true`.
 
 ## Volgende stap
 - Planning bewerken/verwijderen + filteren per periode.

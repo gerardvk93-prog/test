@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: planning-app-mvp
+    runtime: python
+    plan: free
+    branch: work
+    buildCommand: "python --version"
+    startCommand: "python scripts_run_production.py"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: SEED_DEMO_DATA
+        value: "true"

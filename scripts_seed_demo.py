@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Seed demo data for local API testing."""
 
+import os
 import sqlite3
 from pathlib import Path
 
 from src.planning_app.auth import hash_password
 
-DB_FILE = Path(__file__).parent / "planning_app.db"
+DB_FILE = Path(os.getenv("PLANNING_APP_DB_PATH", Path(__file__).parent / "planning_app.db"))
 
 
 def upsert_user(conn: sqlite3.Connection, user_id: int, naam: str, email: str, rol: str, wachtwoord: str) -> None:
