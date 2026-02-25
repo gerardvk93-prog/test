@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planning & Uren v1 (Rewrite)</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card" id="login-card">
+        <h1>Planning & Uren v1</h1>
+        <p class="muted">Inloggen als planner, administratie of medewerker.</p>
+        <form id="login-form">
+          <label>E-mail<input type="email" name="email" required /></label>
+          <label>Wachtwoord<input type="password" name="password" required /></label>
+          <button type="submit">Inloggen</button>
+        </form>
+        <p class="muted">Demo account: planner@example.com / welkom123</p>
+        <p id="login-error" class="error"></p>
+      </section>
+
+      <section class="hidden" id="app-shell">
+        <header class="card topbar">
+          <strong id="whoami">-</strong>
+          <button id="logout">Uitloggen</button>
+        </header>
+
+        <section id="planner-panel" class="card hidden">
+          <h2>Planner</h2>
+          <form id="planning-form">
+            <label>Medewerker ID<input type="number" name="medewerker_id" required /></label>
+            <label>Project ID<input type="number" name="project_id" required /></label>
+            <label>Start<input type="datetime-local" name="starttijd" required /></label>
+            <label>Einde<input type="datetime-local" name="eindtijd" required /></label>
+            <label>Type
+              <select name="item_type">
+                <option value="werk">Werk</option>
+                <option value="verlof">Verlof</option>
+                <option value="ziekte">Ziekte</option>
+              </select>
+            </label>
+            <button type="submit">Planning opslaan</button>
+          </form>
+          <hr />
+          <form id="planner-status-form">
+            <label>Registratie ID<input type="number" name="urenregistratie_id" required /></label>
+            <label>Status
+              <select name="status">
+                <option value="Aangeboden">Aangeboden</option>
+                <option value="Concept">Terug naar Concept</option>
+              </select>
+            </label>
+            <button type="submit">Status aanpassen</button>
+          </form>
+        </section>
+
+        <section id="admin-panel" class="card hidden">
+          <h2>Administratie</h2>
+          <form id="admin-status-form">
+            <label>Registratie ID<input type="number" name="urenregistratie_id" required /></label>
+            <button type="submit">Markeer als Afgehandeld</button>
+          </form>
+        </section>
+
+        <section id="employee-panel" class="card hidden">
+          <h2>Medewerker</h2>
+          <form id="hours-form">
+            <label>Registratie ID<input type="number" name="urenregistratie_id" required /></label>
+            <label>Handeling<input type="text" name="handeling" required /></label>
+            <label>Start<input type="datetime-local" name="starttijd" required /></label>
+            <label>Einde<input type="datetime-local" name="eindtijd" required /></label>
+            <label>Pauze (min)<input type="number" min="0" name="pauze_minuten" value="0" /></label>
+            <label class="inline"><input type="checkbox" name="op_zaak" /> Op zaak</label>
+            <button type="submit">Uurregel opslaan</button>
+          </form>
+        </section>
+
+        <section class="card grid-two">
+          <div>
+            <h3>Planning-items</h3>
+            <pre id="planning-list"></pre>
+          </div>
+          <div>
+            <h3>Registraties</h3>
+            <pre id="registration-list"></pre>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
