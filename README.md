@@ -50,6 +50,24 @@ Alle beschermde routes vereisen `Authorization: Bearer <token>`.
 
 Op Render worden schema + demo data automatisch klaargezet via `scripts_run_production.py` en `SEED_DEMO_DATA=true`.
 
+
+## Deploy op Fly.io
+1. Installeer en login op Fly CLI (`fly auth login`).
+2. Controleer/aanpas appnaam in `fly.toml` (standaard `planning-app-mvp`).
+3. Launch/deploy:
+```bash
+fly launch --copy-config --no-deploy
+fly deploy
+```
+4. Open de app:
+```bash
+fly open
+```
+
+`fly.toml` staat al ingesteld op poort `8080` met `SEED_DEMO_DATA=true`, zodat de demo-accounts direct beschikbaar zijn na deploy.
+
+> Let op: zonder Fly volume gebruikt SQLite een tijdelijke filesystem-laag. Voor persistente data kun je later een Fly volume koppelen en `PLANNING_APP_DB_PATH` daarop zetten.
+
 ## Volgende stap
 - Planning bewerken/verwijderen + filteren per periode.
 - Uurregels ophalen per registratie.
