@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Planning App v1</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section id="login-card" class="card">
+        <h1>Planning + Uren</h1>
+        <p>Log in als planner, administratie of medewerker.</p>
+        <form id="login-form">
+          <label>E-mail <input name="email" type="email" required /></label>
+          <label>Wachtwoord <input name="password" type="password" required /></label>
+          <button type="submit">Inloggen</button>
+        </form>
+        <p class="hint">Demo: planner@example.com / welkom123</p>
+        <p id="login-error" class="error"></p>
+      </section>
+
+      <section id="app" class="hidden">
+        <header class="topbar">
+          <h2 id="welcome">Welkom</h2>
+          <button id="logout">Uitloggen</button>
+        </header>
+
+        <div id="planner-view" class="card hidden">
+          <h3>Planner v1</h3>
+          <div class="split">
+            <div>
+              <h4>Nieuwe planning</h4>
+              <form id="planning-form">
+                <label>Medewerker ID <input name="medewerker_id" type="number" required /></label>
+                <label>Project ID <input name="project_id" type="number" required /></label>
+                <label>Start <input name="starttijd" type="datetime-local" required /></label>
+                <label>Einde <input name="eindtijd" type="datetime-local" required /></label>
+                <label>Type
+                  <select name="item_type">
+                    <option value="werk">Werk</option>
+                    <option value="verlof">Verlof</option>
+                    <option value="ziekte">Ziekte</option>
+                  </select>
+                </label>
+                <label>Notitie <input name="notitie" type="text" /></label>
+                <button type="submit">Opslaan planning</button>
+              </form>
+            </div>
+            <div>
+              <h4>Urenstatus aanpassen</h4>
+              <form id="status-form">
+                <label>Registratie ID <input name="urenregistratie_id" type="number" required /></label>
+                <label>Status
+                  <select name="status">
+                    <option value="Aangeboden">Aangeboden</option>
+                    <option value="Concept">Terug naar concept</option>
+                  </select>
+                </label>
+                <button type="submit">Status opslaan</button>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-view" class="card hidden">
+          <h3>Administratie v1</h3>
+          <form id="admin-status-form">
+            <label>Registratie ID <input name="urenregistratie_id" type="number" required /></label>
+            <input type="hidden" name="status" value="Afgehandeld" />
+            <button type="submit">Markeer als afgehandeld</button>
+          </form>
+        </div>
+
+        <div id="employee-view" class="card hidden">
+          <h3>Medewerker v1</h3>
+          <form id="hours-form">
+            <label>Registratie ID <input name="urenregistratie_id" type="number" required /></label>
+            <label>Handeling <input name="handeling" type="text" required /></label>
+            <label>Start <input name="starttijd" type="datetime-local" required /></label>
+            <label>Einde <input name="eindtijd" type="datetime-local" required /></label>
+            <label>Pauze (minuten) <input name="pauze_minuten" type="number" min="0" value="0" /></label>
+            <label><input name="op_zaak" type="checkbox" /> Op zaak</label>
+            <label>Notitie <input name="notitie" type="text" /></label>
+            <button type="submit">Uurregel toevoegen</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h3>Data-overzicht</h3>
+          <div class="split">
+            <div>
+              <h4>Planning-items</h4>
+              <pre id="planning-output"></pre>
+            </div>
+            <div>
+              <h4>Registraties</h4>
+              <pre id="registrations-output"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
